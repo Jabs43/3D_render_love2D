@@ -1,10 +1,13 @@
 // Frag Shader
 #ifdef PIXEL
 
-extern vec3 light_position; // Sent from CPU
-extern vec3 fragNormal;     // Sent from CPU
 //extern vec3 fragPos;        // sent from CPU
 extern vec2 iResolution;    // sent from CPU
+
+float scene(vec3 p){
+    // A unit sphere at the origin 
+    return length(p) - 1.0;
+}
 
 vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords){
     // 'color' is the current colour set by love.graphics.setColor
@@ -17,22 +20,21 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords){
     // Initialization
     vec3 ro = vec3(0, 0, -3);           // Ray origin
     vec3 rd = normalize(vec3(uv, 1));   // Ray dir
-    vec3 diffuse = vec3(0);             // Ray colour
 
-    float t = 0.; // Total distance travelled
+    float t = 0.0; // Total distance travelled
+    float d = 0.0;
 
-    for(int i = 0; i < 100; i++) {
+    // Raymarch loop
+    for(int i = 0; i < 80; i++) {
         vec3 p = ro + rd * t; // Position along the ray
-
-        float d = length(light_position.xy - uv); // Current distance to the scene
-
+        d = scene(p);
+        if(d < .001) break; // Hit 
         t += d; // "March" the ray
-
-        if(d < .001) break; // Early stop if close enough 
-        if(t > 100.) break; // Early stop if too far
+        if(t > 100.) break; // Too far
     }
-
-    diffuse = vec3(t * .05); // Colour based on distance
+    // Simple shading: near = bright, far = dark
+    float shade = exp(-0.2 * t);
+    vec3 diffuse = vec3(shade); // Colour based on distance
     return color * vec4(diffuse, 1.0);
 }
 #endif

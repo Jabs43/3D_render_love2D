@@ -108,7 +108,7 @@ function love.draw()
         --local projection_m = ortho_matrix(-VIRTUAL_WIDTH, VIRTUAL_WIDTH, VIRTUAL_HEIGHT, -VIRTUAL_HEIGHT, fNear,fFar)
         local mDraw1 = mCube
         local mDraw2 = mSphere
-        draw_mesh_transformed1(mDraw1, rotation_m, projection_m, VIRTUAL_WIDTH, VIRTUAL_HEIGHT, normalShader)
+        draw_mesh_transformed2(mDraw2, rotation_m, projection_m, VIRTUAL_WIDTH, VIRTUAL_HEIGHT, rayShader)
 
         --draw_buttons(mx,my)
     Push:finish()

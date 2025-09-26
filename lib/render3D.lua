@@ -334,11 +334,25 @@ local function depth_cmp(a,b) return a.z > b.z end
 function draw_mesh_transformed2(mesh, r_matrix, p_matrix, ww, wh, shader)
     love.graphics.setShader(shader)
     shader:send("iResolution",{ww, wh})
-    shader:send("light_position",{0,0,100})
 
     local drawlist = {}
+    local verts = {}
 
     for _, tri in ipairs(mesh.tris) do
+        -- pack triangles vertices into flat array for raymarch shader
+        verts[#verts+1] = tri.p1.x
+        verts[#verts+1] = tri.p1.y
+        verts[#verts+1] = tri.p1.z
+
+        verts[#verts+1] = tri.p2.x
+        verts[#verts+1] = tri.p2.y
+        verts[#verts+1] = tri.p2.z
+        
+        verts[#verts+1] = tri.p3.x
+        verts[#verts+1] = tri.p3.y
+        verts[#verts+1] = tri.p3.z
+
+
         -- rotate copies
         local p1x,p1y,p1z = rotate_vec(tri.p1.x,tri.p1.y,tri.p1.z, r_matrix)
         local p2x,p2y,p2z = rotate_vec(tri.p2.x,tri.p2.y,tri.p2.z, r_matrix)
