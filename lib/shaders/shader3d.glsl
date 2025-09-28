@@ -1,6 +1,6 @@
 // Vert Shader
 #ifdef VERTEX 
-uniform mat4 projectionMatrix;
+uniform mat4 projectionMatrix; // 
 uniform mat4 viewMatrix;
 
 
